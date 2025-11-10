@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - MedBuild3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #4285f4;
+            --medical-blue: #1e88e5;
+            --medical-green: #43a047;
+            --medical-teal: #00acc1;
+            --dark: #2c387e;
+            --light: #f8fdff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+        
+        body {
+            background: #f8fafc;
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--medical-blue), var(--medical-teal));
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .settings-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            font-size: 1.3rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .settings-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .app-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .app-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Settings Menu */
+        .settings-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .settings-menu.active {
+            right: 0;
+        }
+        
+        .menu-header {
+            background: linear-gradient(135deg, var(--medical-blue), var(--medical-teal));
+            padding: 30px 25px;
+            color: white;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .menu-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .menu-items {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .menu-item:hover {
+            background: #f8fafc;
+        }
+        
+        .menu-item:active {
+            background: #f1f5f9;
+        }
+        
+        .menu-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.2rem;
+            color: var(--medical-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover .menu-icon {
+            background: var(--medical-blue);
+            color: white;
+        }
+        
+        .menu-content {
+            flex: 1;
+        }
+        
+        .menu-item-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 3px;
+            font-size: 1rem;
+        }
+        
+        .menu-item-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--medical-blue);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 40px 25px;
+            text-align: center;
+        }
+        
+        .welcome-text {
+            font-size: 1.3rem;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .settings-menu {
+                width: 100%;
+            }
+            
+            .app-header {
+                padding: 25px 20px;
+            }
+            
+            .app-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="settings-btn" onclick="toggleSettings()">
+                <i class="fas fa-cog"></i>
+            </div>
+            <h1 class="app-title">MedBuild3D</h1>
+            <p class="app-subtitle">تفكيك الأجهزة الطبية</p>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="welcome-text">
+                مرحباً بك في تطبيق MedBuild3D
+            </div>
+            <!-- محتوى التطبيق الرئيسي هنا -->
+        </main>
+    </div>
+    
+    <!-- Settings Menu -->
+    <div class="settings-menu" id="settingsMenu">
+        <div class="menu-header">
+            <div class="close-btn" onclick="toggleSettings()">
+                <i class="fas fa-times"></i>
+            </div>
+            <h2 class="menu-title">الإعدادات</h2>
+            <p>إدارة التطبيق والخصائص</p>
+        </div>
+        
+        <div class="menu-items">
+            <!-- 1. الاشتراك -->
+            <div class="menu-item" onclick="handleSubscription()">
+                <div class="menu-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-item-title">الاشتراك بالتطبيق</div>
+                    <div class="menu-item-desc">سجل بحسابك أو بريدك الإلكتروني</div>
+                </div>
+                <i class="fas fa-chevron-left" style="color: #cbd5e1;"></i>
+            </div>
+            
+            <!-- 2. الصوت -->
+            <div class="menu-item">
+                <div class="menu-icon">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-item-title">موسيقى التطبيق</div>
+                    <div class="menu-item-desc">تشغيل/إيقاف صوت الخلفية</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="soundToggle" onchange="toggleSound()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <!-- 3. الدعم الفني -->
+            <div class="menu-item" onclick="contactSupport()">
+                <div class="menu-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-item-title">الدعم الفني</div>
+                    <div class="menu-item-desc">+964 773 405 4850</div>
+                </div>
+                <i class="fas fa-chevron-left" style="color: #cbd5e1;"></i>
+            </div>
+            
+            <!-- 4. تسجيل الخروج -->
+            <div class="menu-item" onclick="handleLogout()">
+                <div class="menu-icon">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-item-title">تسجيل الخروج</div>
+                    <div class="menu-item-desc">خروج آمن من التطبيق</div>
+                </div>
+                <i class="fas fa-chevron-left" style="color: #cbd5e1;"></i>
+            </div>
+            
+            <!-- 5. معلومات التطبيق -->
+            <div class="menu-item" onclick="showAbout()">
+                <div class="menu-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-item-title">عن التطبيق</div>
+                    <div class="menu-item-desc">إصدار 1.0 | MedBuild3D</div>
+                </div>
+                <i class="fas fa-chevron-left" style="color: #cbd5e1;"></i>
+            </div>
+            
+            <!-- 6. المطور -->
+            <div class="menu-item">
+                <div class="menu-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-item-title">المطور</div>
+                    <div class="menu-item-desc">Saad Zaki Ibrahim</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSettings()"></div>
+
+    <script>
+        // تبديل قائمة الإعدادات
+        function toggleSettings() {
+            const menu = document.getElementById('settingsMenu');
+            const overlay = document.getElementById('overlay');
+            
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // منع التمرير عند فتح القائمة
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        // 1. إدارة الاشتراك
+        function handleSubscription() {
+            const choice = confirm('اختر طريقة التسجيل:\n\nموافق - التسجيل بحساب جوجل\nإلغاء - التسجيل بالبريد الإلكتروني');
+            
+            if (choice) {
+                // تسجيل بحساب جوجل
+                alert('سيتم توجيهك لتسجيل الدخول بحساب جوجل');
+                // window.location.href = 'google-auth.html';
+            } else {
+                // تسجيل بالبريد الإلكتروني
+                const email = prompt('الرجاء إدخال بريدك الإلكتروني:');
+                if (email) {
+                    alert(`تم إرسال رابط التفعيل إلى: ${email}`);
+                }
+            }
+        }
+        
+        // 2. التحكم بالصوت
+        function toggleSound() {
+            const soundToggle = document.getElementById('soundToggle');
+            const status = soundToggle.checked ? 'مفعل' : 'معطل';
+            
+            alert(`موسيقى التطبيق ${status}`);
+            
+            // هنا سيتم التحكم بالموسيقى فعلياً
+            if (soundToggle.checked) {
+                // تشغيل الموسيقى
+                console.log('تشغيل موسيقى التطبيق');
+            } else {
+                // إيقاف الموسيقى
+                console.log('إيقاف موسيقى التطبيق');
+            }
+        }
+        
+        // 3. الدعم الفني
+        function contactSupport() {
+            const phoneNumber = '+9647734054850';
+            const choice = confirm(`الدعم الفني: ${phoneNumber}\n\nاختر طريقة التواصل:\n\nموافق - اتصال هاتفي\nإلغاء - واتساب`);
+            
+            if (choice) {
+                // اتصال هاتفي
+                window.open(`tel:${phoneNumber}`, '_self');
+            } else {
+                // واتساب
+                window.open(`https://wa.me/${phoneNumber.replace('+', '')}`, '_blank');
+            }
+        }
+        
+        // 4. تسجيل الخروج
+        function handleLogout() {
+            const confirmLogout = confirm('هل أنت متأكد من تسجيل الخروج؟');
+            
+            if (confirmLogout) {
+                alert('تم تسجيل الخروج بنجاح');
+                // هنا سيتم تنفيذ عملية تسجيل الخروج
+                // window.location.href = 'login.html';
+            }
+        }
+        
+        // 5. معلومات التطبيق
+        function showAbout() {
+            alert('MedBuild3D - تطبيق تفكيك الأجهزة الطبية\n\nالإصدار: 1.0\nالمطور: Saad Zaki Ibrahim\n\nتطبيق متخصص في تعليم صيانة الأجهزة الطبية');
+        }
+        
+        // إغلاق القائمة بالزر ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const menu = document.getElementById('settingsMenu');
+                if (menu.classList.contains('active')) {
+                    toggleSettings();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
